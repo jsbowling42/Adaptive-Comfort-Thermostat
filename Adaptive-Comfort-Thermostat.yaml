@@ -6,7 +6,6 @@ blueprint:
     comfort target, base heat setpoint, and base cool setpoint.
     Optional modes are grouped into collapsed sections for a cleaner UI.
   domain: automation
-  min_version: 2024.6.0
 
   input:
     required_settings:
