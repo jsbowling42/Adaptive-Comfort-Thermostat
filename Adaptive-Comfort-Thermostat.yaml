@@ -1,0 +1,767 @@
+blueprint:
+  name: Adaptive-Comfort-Thermostat
+  description: >
+    Weather comfort thermostat control with up to 6 user-selectable modes.
+    Each mode can have its own time window, temp sensors, sensor calculation,
+    comfort target, base heat setpoint, and base cool setpoint.
+  domain: automation
+
+  input:
+    thermostat:
+      name: Thermostat
+      selector:
+        entity:
+          domain: climate
+
+    main_temperature_sensor:
+      name: Main / Fallback Temperature Sensor
+      selector:
+        entity:
+          domain: sensor
+          device_class: temperature
+
+    outdoor_temperature_sensor:
+      name: Outdoor Temperature Sensor
+      selector:
+        entity:
+          domain: sensor
+          device_class: temperature
+
+    humidity_sensor:
+      name: Indoor Humidity Sensor
+      selector:
+        entity:
+          domain: sensor
+          device_class: humidity
+
+    humidity_cooling_threshold:
+      name: Humidity Cooling Threshold
+      default: 58
+      selector:
+        number:
+          min: 40
+          max: 75
+          step: 1
+          unit_of_measurement: "%"
+
+    default_comfort_target:
+      name: Default Comfort Target
+      default: 70.5
+      selector:
+        number:
+          min: 60
+          max: 80
+          step: 0.5
+          unit_of_measurement: "°F"
+
+    default_base_heat:
+      name: Default Base Heat
+      default: 69
+      selector:
+        number:
+          min: 55
+          max: 75
+          step: 1
+          unit_of_measurement: "°F"
+
+    default_base_cool:
+      name: Default Base Cool
+      default: 72
+      selector:
+        number:
+          min: 65
+          max: 85
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_1_enabled:
+      name: Enable Mode 1
+      default: true
+      selector:
+        boolean:
+
+    mode_1_name:
+      name: Mode 1 Name
+      default: Night
+      selector:
+        text:
+
+    mode_1_start:
+      name: Mode 1 Start
+      default: "22:00:00"
+      selector:
+        time:
+
+    mode_1_end:
+      name: Mode 1 End
+      default: "06:00:00"
+      selector:
+        time:
+
+    mode_1_sensors:
+      name: Mode 1 Sensors
+      default: []
+      selector:
+        entity:
+          multiple: true
+          domain: sensor
+          device_class: temperature
+
+    mode_1_calculation:
+      name: Mode 1 Sensor Calculation
+      default: average
+      selector:
+        select:
+          options:
+            - label: Average
+              value: average
+            - label: Lowest
+              value: lowest
+            - label: Highest
+              value: highest
+
+    mode_1_comfort_target:
+      name: Mode 1 Comfort Target
+      default: 69
+      selector:
+        number:
+          min: 60
+          max: 80
+          step: 0.5
+          unit_of_measurement: "°F"
+
+    mode_1_base_heat:
+      name: Mode 1 Base Heat
+      default: 67
+      selector:
+        number:
+          min: 55
+          max: 75
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_1_base_cool:
+      name: Mode 1 Base Cool
+      default: 70
+      selector:
+        number:
+          min: 65
+          max: 85
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_2_enabled:
+      name: Enable Mode 2
+      default: true
+      selector:
+        boolean:
+
+    mode_2_name:
+      name: Mode 2 Name
+      default: Day
+      selector:
+        text:
+
+    mode_2_start:
+      name: Mode 2 Start
+      default: "06:00:00"
+      selector:
+        time:
+
+    mode_2_end:
+      name: Mode 2 End
+      default: "22:00:00"
+      selector:
+        time:
+
+    mode_2_sensors:
+      name: Mode 2 Sensors
+      default: []
+      selector:
+        entity:
+          multiple: true
+          domain: sensor
+          device_class: temperature
+
+    mode_2_calculation:
+      name: Mode 2 Sensor Calculation
+      default: average
+      selector:
+        select:
+          options:
+            - label: Average
+              value: average
+            - label: Lowest
+              value: lowest
+            - label: Highest
+              value: highest
+
+    mode_2_comfort_target:
+      name: Mode 2 Comfort Target
+      default: 70.5
+      selector:
+        number:
+          min: 60
+          max: 80
+          step: 0.5
+          unit_of_measurement: "°F"
+
+    mode_2_base_heat:
+      name: Mode 2 Base Heat
+      default: 69
+      selector:
+        number:
+          min: 55
+          max: 75
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_2_base_cool:
+      name: Mode 2 Base Cool
+      default: 72
+      selector:
+        number:
+          min: 65
+          max: 85
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_3_enabled:
+      name: Enable Mode 3
+      default: false
+      selector:
+        boolean:
+
+    mode_3_name:
+      name: Mode 3 Name
+      default: Guest
+      selector:
+        text:
+
+    mode_3_start:
+      name: Mode 3 Start
+      default: "18:00:00"
+      selector:
+        time:
+
+    mode_3_end:
+      name: Mode 3 End
+      default: "23:00:00"
+      selector:
+        time:
+
+    mode_3_sensors:
+      name: Mode 3 Sensors
+      default: []
+      selector:
+        entity:
+          multiple: true
+          domain: sensor
+          device_class: temperature
+
+    mode_3_calculation:
+      name: Mode 3 Sensor Calculation
+      default: average
+      selector:
+        select:
+          options:
+            - label: Average
+              value: average
+            - label: Lowest
+              value: lowest
+            - label: Highest
+              value: highest
+
+    mode_3_comfort_target:
+      name: Mode 3 Comfort Target
+      default: 70
+      selector:
+        number:
+          min: 60
+          max: 80
+          step: 0.5
+          unit_of_measurement: "°F"
+
+    mode_3_base_heat:
+      name: Mode 3 Base Heat
+      default: 69
+      selector:
+        number:
+          min: 55
+          max: 75
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_3_base_cool:
+      name: Mode 3 Base Cool
+      default: 71
+      selector:
+        number:
+          min: 65
+          max: 85
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_4_enabled:
+      name: Enable Mode 4
+      default: false
+      selector:
+        boolean:
+
+    mode_4_name:
+      name: Mode 4 Name
+      default: Evening
+      selector:
+        text:
+
+    mode_4_start:
+      name: Mode 4 Start
+      default: "17:00:00"
+      selector:
+        time:
+
+    mode_4_end:
+      name: Mode 4 End
+      default: "22:00:00"
+      selector:
+        time:
+
+    mode_4_sensors:
+      name: Mode 4 Sensors
+      default: []
+      selector:
+        entity:
+          multiple: true
+          domain: sensor
+          device_class: temperature
+
+    mode_4_calculation:
+      name: Mode 4 Sensor Calculation
+      default: average
+      selector:
+        select:
+          options:
+            - label: Average
+              value: average
+            - label: Lowest
+              value: lowest
+            - label: Highest
+              value: highest
+
+    mode_4_comfort_target:
+      name: Mode 4 Comfort Target
+      default: 70
+      selector:
+        number:
+          min: 60
+          max: 80
+          step: 0.5
+          unit_of_measurement: "°F"
+
+    mode_4_base_heat:
+      name: Mode 4 Base Heat
+      default: 69
+      selector:
+        number:
+          min: 55
+          max: 75
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_4_base_cool:
+      name: Mode 4 Base Cool
+      default: 71
+      selector:
+        number:
+          min: 65
+          max: 85
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_5_enabled:
+      name: Enable Mode 5
+      default: false
+      selector:
+        boolean:
+
+    mode_5_name:
+      name: Mode 5 Name
+      default: Away
+      selector:
+        text:
+
+    mode_5_start:
+      name: Mode 5 Start
+      default: "08:00:00"
+      selector:
+        time:
+
+    mode_5_end:
+      name: Mode 5 End
+      default: "17:00:00"
+      selector:
+        time:
+
+    mode_5_sensors:
+      name: Mode 5 Sensors
+      default: []
+      selector:
+        entity:
+          multiple: true
+          domain: sensor
+          device_class: temperature
+
+    mode_5_calculation:
+      name: Mode 5 Sensor Calculation
+      default: average
+      selector:
+        select:
+          options:
+            - label: Average
+              value: average
+            - label: Lowest
+              value: lowest
+            - label: Highest
+              value: highest
+
+    mode_5_comfort_target:
+      name: Mode 5 Comfort Target
+      default: 72
+      selector:
+        number:
+          min: 60
+          max: 80
+          step: 0.5
+          unit_of_measurement: "°F"
+
+    mode_5_base_heat:
+      name: Mode 5 Base Heat
+      default: 66
+      selector:
+        number:
+          min: 55
+          max: 75
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_5_base_cool:
+      name: Mode 5 Base Cool
+      default: 74
+      selector:
+        number:
+          min: 65
+          max: 85
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_6_enabled:
+      name: Enable Mode 6
+      default: false
+      selector:
+        boolean:
+
+    mode_6_name:
+      name: Mode 6 Name
+      default: Custom
+      selector:
+        text:
+
+    mode_6_start:
+      name: Mode 6 Start
+      default: "00:00:00"
+      selector:
+        time:
+
+    mode_6_end:
+      name: Mode 6 End
+      default: "00:00:00"
+      selector:
+        time:
+
+    mode_6_sensors:
+      name: Mode 6 Sensors
+      default: []
+      selector:
+        entity:
+          multiple: true
+          domain: sensor
+          device_class: temperature
+
+    mode_6_calculation:
+      name: Mode 6 Sensor Calculation
+      default: average
+      selector:
+        select:
+          options:
+            - label: Average
+              value: average
+            - label: Lowest
+              value: lowest
+            - label: Highest
+              value: highest
+
+    mode_6_comfort_target:
+      name: Mode 6 Comfort Target
+      default: 70.5
+      selector:
+        number:
+          min: 60
+          max: 80
+          step: 0.5
+          unit_of_measurement: "°F"
+
+    mode_6_base_heat:
+      name: Mode 6 Base Heat
+      default: 69
+      selector:
+        number:
+          min: 55
+          max: 75
+          step: 1
+          unit_of_measurement: "°F"
+
+    mode_6_base_cool:
+      name: Mode 6 Base Cool
+      default: 72
+      selector:
+        number:
+          min: 65
+          max: 85
+          step: 1
+          unit_of_measurement: "°F"
+
+trigger:
+  - platform: time_pattern
+    minutes: "/5"
+
+action:
+  - variables:
+      thermostat: !input thermostat
+      main_sensor: !input main_temperature_sensor
+      outdoor_sensor: !input outdoor_temperature_sensor
+      humidity_sensor: !input humidity_sensor
+
+      humidity_threshold: !input humidity_cooling_threshold
+
+      default_target: !input default_comfort_target
+      default_base_heat: !input default_base_heat
+      default_base_cool: !input default_base_cool
+
+      mode_1_enabled: !input mode_1_enabled
+      mode_1_start: !input mode_1_start
+      mode_1_end: !input mode_1_end
+      mode_1_sensors: !input mode_1_sensors
+      mode_1_calculation: !input mode_1_calculation
+      mode_1_target: !input mode_1_comfort_target
+      mode_1_heat: !input mode_1_base_heat
+      mode_1_cool: !input mode_1_base_cool
+
+      mode_2_enabled: !input mode_2_enabled
+      mode_2_start: !input mode_2_start
+      mode_2_end: !input mode_2_end
+      mode_2_sensors: !input mode_2_sensors
+      mode_2_calculation: !input mode_2_calculation
+      mode_2_target: !input mode_2_comfort_target
+      mode_2_heat: !input mode_2_base_heat
+      mode_2_cool: !input mode_2_base_cool
+
+      mode_3_enabled: !input mode_3_enabled
+      mode_3_start: !input mode_3_start
+      mode_3_end: !input mode_3_end
+      mode_3_sensors: !input mode_3_sensors
+      mode_3_calculation: !input mode_3_calculation
+      mode_3_target: !input mode_3_comfort_target
+      mode_3_heat: !input mode_3_base_heat
+      mode_3_cool: !input mode_3_base_cool
+
+      mode_4_enabled: !input mode_4_enabled
+      mode_4_start: !input mode_4_start
+      mode_4_end: !input mode_4_end
+      mode_4_sensors: !input mode_4_sensors
+      mode_4_calculation: !input mode_4_calculation
+      mode_4_target: !input mode_4_comfort_target
+      mode_4_heat: !input mode_4_base_heat
+      mode_4_cool: !input mode_4_base_cool
+
+      mode_5_enabled: !input mode_5_enabled
+      mode_5_start: !input mode_5_start
+      mode_5_end: !input mode_5_end
+      mode_5_sensors: !input mode_5_sensors
+      mode_5_calculation: !input mode_5_calculation
+      mode_5_target: !input mode_5_comfort_target
+      mode_5_heat: !input mode_5_base_heat
+      mode_5_cool: !input mode_5_base_cool
+
+      mode_6_enabled: !input mode_6_enabled
+      mode_6_start: !input mode_6_start
+      mode_6_end: !input mode_6_end
+      mode_6_sensors: !input mode_6_sensors
+      mode_6_calculation: !input mode_6_calculation
+      mode_6_target: !input mode_6_comfort_target
+      mode_6_heat: !input mode_6_base_heat
+      mode_6_cool: !input mode_6_base_cool
+
+      main_temp: "{{ states(main_sensor) | float(70) }}"
+      outdoor: "{{ states(outdoor_sensor) | float(60) }}"
+      humidity: "{{ states(humidity_sensor) | float(50) }}"
+      now_minutes: "{{ now().hour * 60 + now().minute }}"
+
+      mode_1_active: >
+        {% set s = mode_1_start.split(':')[0] | int * 60 + mode_1_start.split(':')[1] | int %}
+        {% set e = mode_1_end.split(':')[0] | int * 60 + mode_1_end.split(':')[1] | int %}
+        {% set n = now_minutes | int %}
+        {{ mode_1_enabled | bool and ((s < e and s <= n < e) or (s > e and (n >= s or n < e))) }}
+
+      mode_2_active: >
+        {% set s = mode_2_start.split(':')[0] | int * 60 + mode_2_start.split(':')[1] | int %}
+        {% set e = mode_2_end.split(':')[0] | int * 60 + mode_2_end.split(':')[1] | int %}
+        {% set n = now_minutes | int %}
+        {{ mode_2_enabled | bool and ((s < e and s <= n < e) or (s > e and (n >= s or n < e))) }}
+
+      mode_3_active: >
+        {% set s = mode_3_start.split(':')[0] | int * 60 + mode_3_start.split(':')[1] | int %}
+        {% set e = mode_3_end.split(':')[0] | int * 60 + mode_3_end.split(':')[1] | int %}
+        {% set n = now_minutes | int %}
+        {{ mode_3_enabled | bool and ((s < e and s <= n < e) or (s > e and (n >= s or n < e))) }}
+
+      mode_4_active: >
+        {% set s = mode_4_start.split(':')[0] | int * 60 + mode_4_start.split(':')[1] | int %}
+        {% set e = mode_4_end.split(':')[0] | int * 60 + mode_4_end.split(':')[1] | int %}
+        {% set n = now_minutes | int %}
+        {{ mode_4_enabled | bool and ((s < e and s <= n < e) or (s > e and (n >= s or n < e))) }}
+
+      mode_5_active: >
+        {% set s = mode_5_start.split(':')[0] | int * 60 + mode_5_start.split(':')[1] | int %}
+        {% set e = mode_5_end.split(':')[0] | int * 60 + mode_5_end.split(':')[1] | int %}
+        {% set n = now_minutes | int %}
+        {{ mode_5_enabled | bool and ((s < e and s <= n < e) or (s > e and (n >= s or n < e))) }}
+
+      mode_6_active: >
+        {% set s = mode_6_start.split(':')[0] | int * 60 + mode_6_start.split(':')[1] | int %}
+        {% set e = mode_6_end.split(':')[0] | int * 60 + mode_6_end.split(':')[1] | int %}
+        {% set n = now_minutes | int %}
+        {{ mode_6_enabled | bool and ((s < e and s <= n < e) or (s > e and (n >= s or n < e))) }}
+
+      comfort_target: >
+        {% if mode_1_active | bool %}
+          {{ mode_1_target }}
+        {% elif mode_2_active | bool %}
+          {{ mode_2_target }}
+        {% elif mode_3_active | bool %}
+          {{ mode_3_target }}
+        {% elif mode_4_active | bool %}
+          {{ mode_4_target }}
+        {% elif mode_5_active | bool %}
+          {{ mode_5_target }}
+        {% elif mode_6_active | bool %}
+          {{ mode_6_target }}
+        {% else %}
+          {{ default_target }}
+        {% endif %}
+
+      base_heat: >
+        {% if mode_1_active | bool %}
+          {{ mode_1_heat }}
+        {% elif mode_2_active | bool %}
+          {{ mode_2_heat }}
+        {% elif mode_3_active | bool %}
+          {{ mode_3_heat }}
+        {% elif mode_4_active | bool %}
+          {{ mode_4_heat }}
+        {% elif mode_5_active | bool %}
+          {{ mode_5_heat }}
+        {% elif mode_6_active | bool %}
+          {{ mode_6_heat }}
+        {% else %}
+          {{ default_base_heat }}
+        {% endif %}
+
+      base_cool: >
+        {% if mode_1_active | bool %}
+          {{ mode_1_cool }}
+        {% elif mode_2_active | bool %}
+          {{ mode_2_cool }}
+        {% elif mode_3_active | bool %}
+          {{ mode_3_cool }}
+        {% elif mode_4_active | bool %}
+          {{ mode_4_cool }}
+        {% elif mode_5_active | bool %}
+          {{ mode_5_cool }}
+        {% elif mode_6_active | bool %}
+          {{ mode_6_cool }}
+        {% else %}
+          {{ default_base_cool }}
+        {% endif %}
+
+      active_temp: >
+        {% if mode_1_active | bool %}
+          {% set sensors = mode_1_sensors %}
+          {% set calc = mode_1_calculation %}
+        {% elif mode_2_active | bool %}
+          {% set sensors = mode_2_sensors %}
+          {% set calc = mode_2_calculation %}
+        {% elif mode_3_active | bool %}
+          {% set sensors = mode_3_sensors %}
+          {% set calc = mode_3_calculation %}
+        {% elif mode_4_active | bool %}
+          {% set sensors = mode_4_sensors %}
+          {% set calc = mode_4_calculation %}
+        {% elif mode_5_active | bool %}
+          {% set sensors = mode_5_sensors %}
+          {% set calc = mode_5_calculation %}
+        {% elif mode_6_active | bool %}
+          {% set sensors = mode_6_sensors %}
+          {% set calc = mode_6_calculation %}
+        {% else %}
+          {% set sensors = [] %}
+          {% set calc = 'average' %}
+        {% endif %}
+
+        {% set ns = namespace(vals=[]) %}
+        {% for sensor in sensors %}
+          {% set value = states(sensor) | float(none) %}
+          {% if value is not none %}
+            {% set ns.vals = ns.vals + [value] %}
+          {% endif %}
+        {% endfor %}
+
+        {% if ns.vals | count == 0 %}
+          {{ main_temp }}
+        {% elif calc == 'lowest' %}
+          {{ ns.vals | min }}
+        {% elif calc == 'highest' %}
+          {{ ns.vals | max }}
+        {% else %}
+          {{ ns.vals | sum / ns.vals | count }}
+        {% endif %}
+
+      humidity_adjust: >
+        {% if humidity | float >= humidity_threshold | float %}
+          -1
+        {% else %}
+          0
+        {% endif %}
+
+      error: "{{ active_temp | float - comfort_target | float }}"
+
+      correction: >
+        {{ [[error | float * 0.7, 2] | min, -1.5] | max }}
+
+      heat_sp: >
+        {{ base_heat | float - ([[error | float * 0.4, 1] | min, -1.5] | max) }}
+
+      cool_sp_raw: >
+        {{ base_cool | float + humidity_adjust | float - correction | float }}
+
+      cool_sp: >
+        {{ [cool_sp_raw | float, heat_sp | float + 2] | max }}
+
+  - service: climate.set_temperature
+    target:
+      entity_id: "{{ thermostat }}"
+    data:
+      hvac_mode: heat_cool
+      target_temp_low: "{{ heat_sp | round(0) }}"
+      target_temp_high: "{{ cool_sp | round(0) }}"
+
+mode: single
