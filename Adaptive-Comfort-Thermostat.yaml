@@ -4,531 +4,572 @@ blueprint:
     Weather comfort thermostat control with up to 6 user-selectable modes.
     Each mode can have its own time window, temp sensors, sensor calculation,
     comfort target, base heat setpoint, and base cool setpoint.
+    Optional modes are grouped into collapsed sections for a cleaner UI.
   domain: automation
+  min_version: 2024.6.0
 
   input:
-    thermostat:
-      name: Thermostat
-      selector:
-        entity:
-          domain: climate
+    required_settings:
+      name: Required Settings
+      icon: mdi:cog
+      input:
+        thermostat:
+          name: Thermostat
+          selector:
+            entity:
+              domain: climate
 
-    main_temperature_sensor:
-      name: Main / Fallback Temperature Sensor
-      selector:
-        entity:
-          domain: sensor
-          device_class: temperature
+        main_temperature_sensor:
+          name: Main / Fallback Temperature Sensor
+          selector:
+            entity:
+              domain: sensor
+              device_class: temperature
 
-    outdoor_temperature_sensor:
-      name: Outdoor Temperature Sensor
-      selector:
-        entity:
-          domain: sensor
-          device_class: temperature
+        outdoor_temperature_sensor:
+          name: Outdoor Temperature Sensor
+          selector:
+            entity:
+              domain: sensor
+              device_class: temperature
 
-    humidity_sensor:
-      name: Indoor Humidity Sensor
-      selector:
-        entity:
-          domain: sensor
-          device_class: humidity
+        humidity_sensor:
+          name: Indoor Humidity Sensor
+          selector:
+            entity:
+              domain: sensor
+              device_class: humidity
 
-    humidity_cooling_threshold:
-      name: Humidity Cooling Threshold
-      default: 58
-      selector:
-        number:
-          min: 40
-          max: 75
-          step: 1
-          unit_of_measurement: "%"
+    default_settings:
+      name: Default Comfort Settings
+      icon: mdi:thermostat
+      collapsed: false
+      input:
+        humidity_cooling_threshold:
+          name: Humidity Cooling Threshold
+          default: 58
+          selector:
+            number:
+              min: 40
+              max: 75
+              step: 1
+              unit_of_measurement: "%"
 
-    default_comfort_target:
-      name: Default Comfort Target
-      default: 70.5
-      selector:
-        number:
-          min: 60
-          max: 80
-          step: 0.5
-          unit_of_measurement: "°F"
+        default_comfort_target:
+          name: Default Comfort Target
+          default: 70.5
+          selector:
+            number:
+              min: 60
+              max: 80
+              step: 0.5
+              unit_of_measurement: "°F"
 
-    default_base_heat:
-      name: Default Base Heat
-      default: 69
-      selector:
-        number:
-          min: 55
-          max: 75
-          step: 1
-          unit_of_measurement: "°F"
+        default_base_heat:
+          name: Default Base Heat
+          default: 69
+          selector:
+            number:
+              min: 55
+              max: 75
+              step: 1
+              unit_of_measurement: "°F"
 
-    default_base_cool:
-      name: Default Base Cool
-      default: 72
-      selector:
-        number:
-          min: 65
-          max: 85
-          step: 1
-          unit_of_measurement: "°F"
+        default_base_cool:
+          name: Default Base Cool
+          default: 72
+          selector:
+            number:
+              min: 65
+              max: 85
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_1_enabled:
-      name: Enable Mode 1
-      default: true
-      selector:
-        boolean:
+    mode_1_settings:
+      name: Mode 1 Settings
+      icon: mdi:weather-night
+      collapsed: false
+      input:
+        mode_1_enabled:
+          name: Enable Mode 1
+          default: true
+          selector:
+            boolean:
 
-    mode_1_name:
-      name: Mode 1 Name
-      default: Night
-      selector:
-        text:
+        mode_1_name:
+          name: Mode 1 Name
+          default: Night
+          selector:
+            text:
 
-    mode_1_start:
-      name: Mode 1 Start
-      default: "22:00:00"
-      selector:
-        time:
+        mode_1_start:
+          name: Mode 1 Start
+          default: "22:00:00"
+          selector:
+            time:
 
-    mode_1_end:
-      name: Mode 1 End
-      default: "06:00:00"
-      selector:
-        time:
+        mode_1_end:
+          name: Mode 1 End
+          default: "06:00:00"
+          selector:
+            time:
 
-    mode_1_sensors:
-      name: Mode 1 Sensors
-      default: []
-      selector:
-        entity:
-          multiple: true
-          domain: sensor
-          device_class: temperature
+        mode_1_sensors:
+          name: Mode 1 Sensors
+          default: []
+          selector:
+            entity:
+              multiple: true
+              domain: sensor
+              device_class: temperature
 
-    mode_1_calculation:
-      name: Mode 1 Sensor Calculation
-      default: average
-      selector:
-        select:
-          options:
-            - label: Average
-              value: average
-            - label: Lowest
-              value: lowest
-            - label: Highest
-              value: highest
+        mode_1_calculation:
+          name: Mode 1 Sensor Calculation
+          default: average
+          selector:
+            select:
+              options:
+                - label: Average
+                  value: average
+                - label: Lowest
+                  value: lowest
+                - label: Highest
+                  value: highest
 
-    mode_1_comfort_target:
-      name: Mode 1 Comfort Target
-      default: 69
-      selector:
-        number:
-          min: 60
-          max: 80
-          step: 0.5
-          unit_of_measurement: "°F"
+        mode_1_comfort_target:
+          name: Mode 1 Comfort Target
+          default: 69
+          selector:
+            number:
+              min: 60
+              max: 80
+              step: 0.5
+              unit_of_measurement: "°F"
 
-    mode_1_base_heat:
-      name: Mode 1 Base Heat
-      default: 67
-      selector:
-        number:
-          min: 55
-          max: 75
-          step: 1
-          unit_of_measurement: "°F"
+        mode_1_base_heat:
+          name: Mode 1 Base Heat
+          default: 67
+          selector:
+            number:
+              min: 55
+              max: 75
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_1_base_cool:
-      name: Mode 1 Base Cool
-      default: 70
-      selector:
-        number:
-          min: 65
-          max: 85
-          step: 1
-          unit_of_measurement: "°F"
+        mode_1_base_cool:
+          name: Mode 1 Base Cool
+          default: 70
+          selector:
+            number:
+              min: 65
+              max: 85
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_2_enabled:
-      name: Enable Mode 2
-      default: true
-      selector:
-        boolean:
+    mode_2_settings:
+      name: Mode 2 Settings
+      icon: mdi:white-balance-sunny
+      collapsed: false
+      input:
+        mode_2_enabled:
+          name: Enable Mode 2
+          default: true
+          selector:
+            boolean:
 
-    mode_2_name:
-      name: Mode 2 Name
-      default: Day
-      selector:
-        text:
+        mode_2_name:
+          name: Mode 2 Name
+          default: Day
+          selector:
+            text:
 
-    mode_2_start:
-      name: Mode 2 Start
-      default: "06:00:00"
-      selector:
-        time:
+        mode_2_start:
+          name: Mode 2 Start
+          default: "06:00:00"
+          selector:
+            time:
 
-    mode_2_end:
-      name: Mode 2 End
-      default: "22:00:00"
-      selector:
-        time:
+        mode_2_end:
+          name: Mode 2 End
+          default: "22:00:00"
+          selector:
+            time:
 
-    mode_2_sensors:
-      name: Mode 2 Sensors
-      default: []
-      selector:
-        entity:
-          multiple: true
-          domain: sensor
-          device_class: temperature
+        mode_2_sensors:
+          name: Mode 2 Sensors
+          default: []
+          selector:
+            entity:
+              multiple: true
+              domain: sensor
+              device_class: temperature
 
-    mode_2_calculation:
-      name: Mode 2 Sensor Calculation
-      default: average
-      selector:
-        select:
-          options:
-            - label: Average
-              value: average
-            - label: Lowest
-              value: lowest
-            - label: Highest
-              value: highest
+        mode_2_calculation:
+          name: Mode 2 Sensor Calculation
+          default: average
+          selector:
+            select:
+              options:
+                - label: Average
+                  value: average
+                - label: Lowest
+                  value: lowest
+                - label: Highest
+                  value: highest
 
-    mode_2_comfort_target:
-      name: Mode 2 Comfort Target
-      default: 70.5
-      selector:
-        number:
-          min: 60
-          max: 80
-          step: 0.5
-          unit_of_measurement: "°F"
+        mode_2_comfort_target:
+          name: Mode 2 Comfort Target
+          default: 70.5
+          selector:
+            number:
+              min: 60
+              max: 80
+              step: 0.5
+              unit_of_measurement: "°F"
 
-    mode_2_base_heat:
-      name: Mode 2 Base Heat
-      default: 69
-      selector:
-        number:
-          min: 55
-          max: 75
-          step: 1
-          unit_of_measurement: "°F"
+        mode_2_base_heat:
+          name: Mode 2 Base Heat
+          default: 69
+          selector:
+            number:
+              min: 55
+              max: 75
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_2_base_cool:
-      name: Mode 2 Base Cool
-      default: 72
-      selector:
-        number:
-          min: 65
-          max: 85
-          step: 1
-          unit_of_measurement: "°F"
+        mode_2_base_cool:
+          name: Mode 2 Base Cool
+          default: 72
+          selector:
+            number:
+              min: 65
+              max: 85
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_3_enabled:
-      name: Enable Mode 3
-      default: false
-      selector:
-        boolean:
+    mode_3_settings:
+      name: Mode 3 Settings
+      icon: mdi:account-group
+      collapsed: true
+      input:
+        mode_3_enabled:
+          name: Enable Mode 3
+          default: false
+          selector:
+            boolean:
 
-    mode_3_name:
-      name: Mode 3 Name
-      default: Guest
-      selector:
-        text:
+        mode_3_name:
+          name: Mode 3 Name
+          default: Guest
+          selector:
+            text:
 
-    mode_3_start:
-      name: Mode 3 Start
-      default: "18:00:00"
-      selector:
-        time:
+        mode_3_start:
+          name: Mode 3 Start
+          default: "18:00:00"
+          selector:
+            time:
 
-    mode_3_end:
-      name: Mode 3 End
-      default: "23:00:00"
-      selector:
-        time:
+        mode_3_end:
+          name: Mode 3 End
+          default: "23:00:00"
+          selector:
+            time:
 
-    mode_3_sensors:
-      name: Mode 3 Sensors
-      default: []
-      selector:
-        entity:
-          multiple: true
-          domain: sensor
-          device_class: temperature
+        mode_3_sensors:
+          name: Mode 3 Sensors
+          default: []
+          selector:
+            entity:
+              multiple: true
+              domain: sensor
+              device_class: temperature
 
-    mode_3_calculation:
-      name: Mode 3 Sensor Calculation
-      default: average
-      selector:
-        select:
-          options:
-            - label: Average
-              value: average
-            - label: Lowest
-              value: lowest
-            - label: Highest
-              value: highest
+        mode_3_calculation:
+          name: Mode 3 Sensor Calculation
+          default: average
+          selector:
+            select:
+              options:
+                - label: Average
+                  value: average
+                - label: Lowest
+                  value: lowest
+                - label: Highest
+                  value: highest
 
-    mode_3_comfort_target:
-      name: Mode 3 Comfort Target
-      default: 70
-      selector:
-        number:
-          min: 60
-          max: 80
-          step: 0.5
-          unit_of_measurement: "°F"
+        mode_3_comfort_target:
+          name: Mode 3 Comfort Target
+          default: 70
+          selector:
+            number:
+              min: 60
+              max: 80
+              step: 0.5
+              unit_of_measurement: "°F"
 
-    mode_3_base_heat:
-      name: Mode 3 Base Heat
-      default: 69
-      selector:
-        number:
-          min: 55
-          max: 75
-          step: 1
-          unit_of_measurement: "°F"
+        mode_3_base_heat:
+          name: Mode 3 Base Heat
+          default: 69
+          selector:
+            number:
+              min: 55
+              max: 75
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_3_base_cool:
-      name: Mode 3 Base Cool
-      default: 71
-      selector:
-        number:
-          min: 65
-          max: 85
-          step: 1
-          unit_of_measurement: "°F"
+        mode_3_base_cool:
+          name: Mode 3 Base Cool
+          default: 71
+          selector:
+            number:
+              min: 65
+              max: 85
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_4_enabled:
-      name: Enable Mode 4
-      default: false
-      selector:
-        boolean:
+    mode_4_settings:
+      name: Mode 4 Settings
+      icon: mdi:weather-sunset
+      collapsed: true
+      input:
+        mode_4_enabled:
+          name: Enable Mode 4
+          default: false
+          selector:
+            boolean:
 
-    mode_4_name:
-      name: Mode 4 Name
-      default: Evening
-      selector:
-        text:
+        mode_4_name:
+          name: Mode 4 Name
+          default: Evening
+          selector:
+            text:
 
-    mode_4_start:
-      name: Mode 4 Start
-      default: "17:00:00"
-      selector:
-        time:
+        mode_4_start:
+          name: Mode 4 Start
+          default: "17:00:00"
+          selector:
+            time:
 
-    mode_4_end:
-      name: Mode 4 End
-      default: "22:00:00"
-      selector:
-        time:
+        mode_4_end:
+          name: Mode 4 End
+          default: "22:00:00"
+          selector:
+            time:
 
-    mode_4_sensors:
-      name: Mode 4 Sensors
-      default: []
-      selector:
-        entity:
-          multiple: true
-          domain: sensor
-          device_class: temperature
+        mode_4_sensors:
+          name: Mode 4 Sensors
+          default: []
+          selector:
+            entity:
+              multiple: true
+              domain: sensor
+              device_class: temperature
 
-    mode_4_calculation:
-      name: Mode 4 Sensor Calculation
-      default: average
-      selector:
-        select:
-          options:
-            - label: Average
-              value: average
-            - label: Lowest
-              value: lowest
-            - label: Highest
-              value: highest
+        mode_4_calculation:
+          name: Mode 4 Sensor Calculation
+          default: average
+          selector:
+            select:
+              options:
+                - label: Average
+                  value: average
+                - label: Lowest
+                  value: lowest
+                - label: Highest
+                  value: highest
 
-    mode_4_comfort_target:
-      name: Mode 4 Comfort Target
-      default: 70
-      selector:
-        number:
-          min: 60
-          max: 80
-          step: 0.5
-          unit_of_measurement: "°F"
+        mode_4_comfort_target:
+          name: Mode 4 Comfort Target
+          default: 70
+          selector:
+            number:
+              min: 60
+              max: 80
+              step: 0.5
+              unit_of_measurement: "°F"
 
-    mode_4_base_heat:
-      name: Mode 4 Base Heat
-      default: 69
-      selector:
-        number:
-          min: 55
-          max: 75
-          step: 1
-          unit_of_measurement: "°F"
+        mode_4_base_heat:
+          name: Mode 4 Base Heat
+          default: 69
+          selector:
+            number:
+              min: 55
+              max: 75
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_4_base_cool:
-      name: Mode 4 Base Cool
-      default: 71
-      selector:
-        number:
-          min: 65
-          max: 85
-          step: 1
-          unit_of_measurement: "°F"
+        mode_4_base_cool:
+          name: Mode 4 Base Cool
+          default: 71
+          selector:
+            number:
+              min: 65
+              max: 85
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_5_enabled:
-      name: Enable Mode 5
-      default: false
-      selector:
-        boolean:
+    mode_5_settings:
+      name: Mode 5 Settings
+      icon: mdi:home-export-outline
+      collapsed: true
+      input:
+        mode_5_enabled:
+          name: Enable Mode 5
+          default: false
+          selector:
+            boolean:
 
-    mode_5_name:
-      name: Mode 5 Name
-      default: Away
-      selector:
-        text:
+        mode_5_name:
+          name: Mode 5 Name
+          default: Away
+          selector:
+            text:
 
-    mode_5_start:
-      name: Mode 5 Start
-      default: "08:00:00"
-      selector:
-        time:
+        mode_5_start:
+          name: Mode 5 Start
+          default: "08:00:00"
+          selector:
+            time:
 
-    mode_5_end:
-      name: Mode 5 End
-      default: "17:00:00"
-      selector:
-        time:
+        mode_5_end:
+          name: Mode 5 End
+          default: "17:00:00"
+          selector:
+            time:
 
-    mode_5_sensors:
-      name: Mode 5 Sensors
-      default: []
-      selector:
-        entity:
-          multiple: true
-          domain: sensor
-          device_class: temperature
+        mode_5_sensors:
+          name: Mode 5 Sensors
+          default: []
+          selector:
+            entity:
+              multiple: true
+              domain: sensor
+              device_class: temperature
 
-    mode_5_calculation:
-      name: Mode 5 Sensor Calculation
-      default: average
-      selector:
-        select:
-          options:
-            - label: Average
-              value: average
-            - label: Lowest
-              value: lowest
-            - label: Highest
-              value: highest
+        mode_5_calculation:
+          name: Mode 5 Sensor Calculation
+          default: average
+          selector:
+            select:
+              options:
+                - label: Average
+                  value: average
+                - label: Lowest
+                  value: lowest
+                - label: Highest
+                  value: highest
 
-    mode_5_comfort_target:
-      name: Mode 5 Comfort Target
-      default: 72
-      selector:
-        number:
-          min: 60
-          max: 80
-          step: 0.5
-          unit_of_measurement: "°F"
+        mode_5_comfort_target:
+          name: Mode 5 Comfort Target
+          default: 72
+          selector:
+            number:
+              min: 60
+              max: 80
+              step: 0.5
+              unit_of_measurement: "°F"
 
-    mode_5_base_heat:
-      name: Mode 5 Base Heat
-      default: 66
-      selector:
-        number:
-          min: 55
-          max: 75
-          step: 1
-          unit_of_measurement: "°F"
+        mode_5_base_heat:
+          name: Mode 5 Base Heat
+          default: 66
+          selector:
+            number:
+              min: 55
+              max: 75
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_5_base_cool:
-      name: Mode 5 Base Cool
-      default: 74
-      selector:
-        number:
-          min: 65
-          max: 85
-          step: 1
-          unit_of_measurement: "°F"
+        mode_5_base_cool:
+          name: Mode 5 Base Cool
+          default: 74
+          selector:
+            number:
+              min: 65
+              max: 85
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_6_enabled:
-      name: Enable Mode 6
-      default: false
-      selector:
-        boolean:
+    mode_6_settings:
+      name: Mode 6 Settings
+      icon: mdi:tune
+      collapsed: true
+      input:
+        mode_6_enabled:
+          name: Enable Mode 6
+          default: false
+          selector:
+            boolean:
 
-    mode_6_name:
-      name: Mode 6 Name
-      default: Custom
-      selector:
-        text:
+        mode_6_name:
+          name: Mode 6 Name
+          default: Custom
+          selector:
+            text:
 
-    mode_6_start:
-      name: Mode 6 Start
-      default: "00:00:00"
-      selector:
-        time:
+        mode_6_start:
+          name: Mode 6 Start
+          default: "00:00:00"
+          selector:
+            time:
 
-    mode_6_end:
-      name: Mode 6 End
-      default: "00:00:00"
-      selector:
-        time:
+        mode_6_end:
+          name: Mode 6 End
+          default: "00:00:00"
+          selector:
+            time:
 
-    mode_6_sensors:
-      name: Mode 6 Sensors
-      default: []
-      selector:
-        entity:
-          multiple: true
-          domain: sensor
-          device_class: temperature
+        mode_6_sensors:
+          name: Mode 6 Sensors
+          default: []
+          selector:
+            entity:
+              multiple: true
+              domain: sensor
+              device_class: temperature
 
-    mode_6_calculation:
-      name: Mode 6 Sensor Calculation
-      default: average
-      selector:
-        select:
-          options:
-            - label: Average
-              value: average
-            - label: Lowest
-              value: lowest
-            - label: Highest
-              value: highest
+        mode_6_calculation:
+          name: Mode 6 Sensor Calculation
+          default: average
+          selector:
+            select:
+              options:
+                - label: Average
+                  value: average
+                - label: Lowest
+                  value: lowest
+                - label: Highest
+                  value: highest
 
-    mode_6_comfort_target:
-      name: Mode 6 Comfort Target
-      default: 70.5
-      selector:
-        number:
-          min: 60
-          max: 80
-          step: 0.5
-          unit_of_measurement: "°F"
+        mode_6_comfort_target:
+          name: Mode 6 Comfort Target
+          default: 70.5
+          selector:
+            number:
+              min: 60
+              max: 80
+              step: 0.5
+              unit_of_measurement: "°F"
 
-    mode_6_base_heat:
-      name: Mode 6 Base Heat
-      default: 69
-      selector:
-        number:
-          min: 55
-          max: 75
-          step: 1
-          unit_of_measurement: "°F"
+        mode_6_base_heat:
+          name: Mode 6 Base Heat
+          default: 69
+          selector:
+            number:
+              min: 55
+              max: 75
+              step: 1
+              unit_of_measurement: "°F"
 
-    mode_6_base_cool:
-      name: Mode 6 Base Cool
-      default: 72
-      selector:
-        number:
-          min: 65
-          max: 85
-          step: 1
-          unit_of_measurement: "°F"
+        mode_6_base_cool:
+          name: Mode 6 Base Cool
+          default: 72
+          selector:
+            number:
+              min: 65
+              max: 85
+              step: 1
+              unit_of_measurement: "°F"
 
 trigger:
   - platform: time_pattern
